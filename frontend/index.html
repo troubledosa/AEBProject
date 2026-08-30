@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AEB AI Monitor</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/static/favicon.png">
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- Header -->
+        <header class="header">
+
+            <div>
+                <div class="badge">AI / ADAS</div>
+
+                <h1>AEB AI Monitor</h1>
+
+                <p>
+                    Pedestrian detection and emergency braking risk assessment
+                </p>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                System ready
+            </div>
+
+        </header>
+
+
+        <!-- Mode selection -->
+        <section class="card mode-card">
+
+            <div class="mode-switch">
+
+                <button
+                    id="videoModeButton"
+                    class="mode-button active"
+                    onclick="showVideoMode()"
+                >
+                    Video
+                </button>
+
+                <button
+                    id="webcamModeButton"
+                    class="mode-button"
+                    onclick="showWebcamMode()"
+                >
+                    Webcam
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             VIDEO MODE
+        ========================== -->
+
+        <section
+            id="videoMode"
+            class="mode-section"
+        >
+
+            <section class="card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Video Processing</h2>
+
+                        <p>
+                            Upload a driving video for AI-based pedestrian detection.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Drop Zone -->
+                <div
+                    id="dropZone"
+                    class="drop-zone"
+                >
+
+                    <div class="upload-icon">↑</div>
+
+                    <h3>Drop your video here</h3>
+
+                    <p>
+                        or select a file from your computer
+                    </p>
+
+                    <label class="file-button">
+
+                        Select video
+
+                        <input
+                            id="videoFile"
+                            type="file"
+                            accept="video/mp4,video/avi,video/quicktime"
+                            hidden
+                        >
+
+                    </label>
+
+                    <div
+                        id="selectedFile"
+                        class="selected-file"
+                    ></div>
+
+                </div>
+
+
+                <div
+                    id="uploadResult"
+                    class="message"
+                ></div>
+
+
+                <button
+                    id="processButton"
+                    class="primary-button"
+                    onclick="processVideo()"
+                    disabled
+                >
+                    <span id="processButtonText">
+                        Process video
+                    </span>
+                </button>
+
+
+                <div
+                    id="processResult"
+                    class="message"
+                ></div>
+
+            </section>
+
+
+            <!-- Processed video -->
+
+            <section class="card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Processed Video</h2>
+
+                        <p>
+                            Detection results and risk assessment
+                        </p>
+                    </div>
+
+                    <div
+                        id="resultStatus"
+                        class="result-status"
+                    >
+                        Waiting
+                    </div>
+
+                </div>
+
+
+                <div class="video-container">
+
+                    <div
+                        id="videoPlaceholder"
+                        class="video-placeholder"
+                    >
+
+                        <div class="video-icon">▶</div>
+
+                        <h3>No processed video</h3>
+
+                        <p>
+                            Upload and process a video to see the result here.
+                        </p>
+
+                    </div>
+
+
+                    <video
+                        id="resultVideo"
+                        controls
+                        preload="metadata"
+                    >
+                        Your browser does not support video playback.
+                    </video>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- =========================
+             WEBCAM MODE
+        ========================== -->
+
+        <section
+            id="webcamMode"
+            class="mode-section"
+            style="display: none;"
+        >
+
+            <section class="card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Real-time Detection</h2>
+
+                        <p>
+                            Use your webcam for real-time pedestrian detection.
+                        </p>
+                    </div>
+
+                    <div
+                        id="webcamStatus"
+                        class="result-status"
+                    >
+                        Camera off
+                    </div>
+
+                </div>
+
+
+                <!-- Webcam display -->
+
+                <div class="webcam-container">
+
+                    <video
+                        id="webcamVideo"
+                        autoplay
+                        playsinline
+                        muted
+                    ></video>
+
+                    <canvas
+                        id="captureCanvas"
+                    ></canvas>
+
+                    <canvas
+                        id="webcamCanvas"
+                    ></canvas>
+
+                </div>
+
+
+                <!-- Webcam controls -->
+
+                <div class="webcam-controls">
+
+                    <button
+                        id="startWebcamButton"
+                        class="primary-button"
+                        onclick="startWebcam()"
+                    >
+                        Start webcam
+                    </button>
+
+                    <button
+                        id="stopWebcamButton"
+                        class="secondary-button"
+                        onclick="stopWebcam()"
+                        disabled
+                    >
+                        Stop webcam
+                    </button>
+
+                </div>
+
+
+                <!-- Webcam information -->
+
+                <div
+                    id="webcamMessage"
+                    class="message"
+                ></div>
+
+            </section>
+
+        </section>
+
+
+        <!-- Footer -->
+
+        <footer>
+
+            <p>
+                AEB AI Monitor · Computer Vision / ADAS Project
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>

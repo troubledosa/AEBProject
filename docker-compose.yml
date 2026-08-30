@@ -1,0 +1,10 @@
+services:
+  aeb:
+    build: .
+    container_name: aeb-app
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./outputs:/app/outputs
+    restart: unless-stopped

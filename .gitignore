@@ -1,21 +1,16 @@
-# Виртуальное окружение Python
 .venv/
-
-# Кэш Python
 __pycache__/
-*.pyc
-
-# Логи работы программы
-logs/*.txt
-
-# Файлы настроек IDE
+*.py[cod]
 .vscode/
-
-# Временные файлы
+.idea/
+.env
+.env.*
+uploads/
+outputs/
+logs/
 *.tmp
-
-# Датасеты и большие файлы
+*.temp
 dataset/
-
-# Видео
 videos/*.mp4
+.DS_Store
+Thumbs.db

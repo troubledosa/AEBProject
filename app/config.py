@@ -1,0 +1,34 @@
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+MODEL_PATH = BASE_DIR / "models" / "yolo11n.pt"
+
+UPLOAD_DIR = BASE_DIR / "uploads"
+OUTPUT_DIR = BASE_DIR / "outputs"
+
+CONFIDENCE_THRESHOLD = 0.50
+PERSON_CLASS_ID = 0
+
+WARNING_THRESHOLD = 40
+BRAKE_THRESHOLD = 70
+MAX_RISK_SCORE = 100
+
+FONT_SCALE = 0.7
+FONT_THICKNESS = 2
+BOX_THICKNESS = 2
+
+GREEN = (0, 255, 0)
+YELLOW = (0, 255, 255)
+RED = (0, 0, 255)
+WHITE = (255, 255, 255)
+BLACK = (0, 0, 0)
+BLUE = (255, 0, 0)
+
+SHOW_FPS = True
+SHOW_CONFIDENCE = True
+SHOW_RISK = True
+
+RESIZE_WINDOW = True
+WINDOW_WIDTH = 1280
+WINDOW_HEIGHT = 720
